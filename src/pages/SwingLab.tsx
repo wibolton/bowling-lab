@@ -238,17 +238,17 @@ export default function SwingLab() {
       <section className="paper">
         <div className="wrap">
           <div className="eyebrow">The equation that draws the path</div>
-          <Tex block>{String.raw`m\frac{d\mathbf v}{dt}=\underbrace{-\tfrac12\rho A C_D\,|\mathbf v|\,\mathbf v}_{\text{drag}}+\underbrace{\tfrac12\rho A C_S|\mathbf v|^2\,\hat{\mathbf s}}_{\text{swing}}+\underbrace{\tfrac12\rho A C_L|\mathbf v|^2(\hat{\boldsymbol\omega}\times\hat{\mathbf v})}_{\text{Magnus}}+\underbrace{m\mathbf g}_{\text{gravity}}`}</Tex>
+          <Tex block>{String.raw`\begin{gathered}m\frac{d\mathbf v}{dt}=\underbrace{-\tfrac12\rho A C_D\,|\mathbf v|\,\mathbf v}_{\text{drag}}\\ +\underbrace{\tfrac12\rho A C_S|\mathbf v|^2\,\hat{\mathbf s}}_{\text{swing}}\\ +\underbrace{\tfrac12\rho A C_L|\mathbf v|^2(\hat{\boldsymbol\omega}\times\hat{\mathbf v})}_{\text{Magnus}}\\ +\underbrace{m\mathbf g}_{\text{gravity}}\end{gathered}`}</Tex>
           <p>With the numbers for delivery {editingB ? 'B' : 'A'} at {Math.min(time, duration).toFixed(3)} s:</p>
           <Tex block>{String.raw`\tfrac12\rho A v^2 = \tfrac12(${ball.airDensity})(${(Math.PI * (ball.diameter / 2) ** 2).toFixed(5)})(${now.speed.toFixed(1)})^2 = ${qa.toFixed(2)}\,\text{N}`}</Tex>
-          <Tex block>{String.raw`F_D=${qa.toFixed(2)}\times${now.aero.cd.toFixed(2)}=${(qa * now.aero.cd).toFixed(2)}\,\text{N}\qquad F_S=${qa.toFixed(2)}\times(${now.aero.cs.toFixed(3)})=${(qa * now.aero.cs).toFixed(2)}\,\text{N}\qquad mg=${(ball.mass * 9.81).toFixed(2)}\,\text{N}`}</Tex>
+          <Tex block>{String.raw`\begin{gathered}F_D=${qa.toFixed(2)}\times${now.aero.cd.toFixed(2)}=${(qa * now.aero.cd).toFixed(2)}\,\text{N}\\ F_S=${qa.toFixed(2)}\times(${now.aero.cs.toFixed(3)})=${(qa * now.aero.cs).toFixed(2)}\,\text{N}\\ mg=${(ball.mass * 9.81).toFixed(2)}\,\text{N}\end{gathered}`}</Tex>
           <div className="eyebrow" style={{ marginTop: 40 }}>Go deeper</div>
           <details>
             <summary>The swing model, line by line</summary>
             <p>Each side <i>i</i> gets a transition Reynolds number, lowered by its roughness r and by the seam trip τ that only the side facing the seam receives:</p>
             <Tex block>{String.raw`Re_{t,i}=Re_s\,(1-0.45\,r_i)(1-0.55\,\tau_i),\qquad \tau(\theta)=\tfrac{|\theta|}{20^\circ}\,e^{1-|\theta|/20^\circ}`}</Tex>
             <p>A smooth step blends laminar (82&deg;) into turbulent separation. A disturbed layer thickens at high Re and separates up to 25&deg; earlier:</p>
-            <Tex block>{String.raw`\phi_i=82^\circ+\sigma\!\left(\tfrac{Re-Re_{t,i}}{1.2\times10^4}\right)\big(\phi_{T,i}-82^\circ\big),\quad \phi_{T,i}=120^\circ-25^\circ\max(r_i,\tau_i)\,\sigma\!\left(\tfrac{Re-1.8\times10^5}{1.2\times10^4}\right)`}</Tex>
+            <Tex block>{String.raw`\begin{gathered}\phi_i=82^\circ+\sigma\!\left(\tfrac{Re-Re_{t,i}}{1.2\times10^4}\right)\big(\phi_{T,i}-82^\circ\big)\\ \phi_{T,i}=120^\circ-25^\circ\max(r_i,\tau_i)\,\sigma\!\left(\tfrac{Re-1.8\times10^5}{1.2\times10^4}\right)\end{gathered}`}</Tex>
             <Tex block>{String.raw`C_S=k_S\,\frac{\phi_{\text{off}}-\phi_{\text{leg}}}{38^\circ},\qquad \sigma(x)=\frac{1}{1+e^{-x}}`}</Tex>
             <p>Drag blends the laminar and turbulent coefficients using the average turbulence of the two sides. Polishing removes at most 60% of a side’s roughness.</p>
           </details>
