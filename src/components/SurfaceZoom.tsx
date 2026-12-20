@@ -16,14 +16,16 @@ export function SurfaceZoom({ turbulence, mph }: { turbulence: number; mph: numb
   };
   const word = turbulence < 0.2 ? 'smooth layers (laminar)' : turbulence > 0.8 ? 'churning (turbulent)' : 'starting to break up';
   return (
-    <svg className="flow" viewBox="0 0 420 200" role="img" aria-label={`Air next to the leather: ${word}`}>
-      <text x={0} y={14}>zoomed right in on the leather: {word}</text>
+    <>
+      <p className="flowcap">Zoomed right in on the leather: <b>{word}</b></p>
+      <svg className="flow" viewBox="0 0 420 200" role="img" aria-label={`Air next to the leather: ${word}`}>
       {layers.map((i) => (
         <polyline key={i} className="stream" points={path(i)} fill="none" stroke="var(--sky)" strokeWidth={3} opacity={0.45 + i * 0.12} style={{ animationDuration: `${((40 / mph) * (1.6 - i * 0.2)).toFixed(3)}s` }} />
       ))}
       <rect x={0} y={168} width={420} height={22} fill="var(--red)" />
       <text x={210} y={183} textAnchor="middle" style={{ fill: '#f3ead8' }}>surface of the ball</text>
-    </svg>
+      </svg>
+    </>
   );
 }
 

@@ -242,3 +242,4 @@ footer.site p:last-child { margin: 0; }
 .liveeq dl div { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; }
 .liveeq dd { margin: 0; color: var(--cream-dim); }
 @media (max-width: 640px) { .liveeq { padding-left: 10px; } }
+.flowcap { margin: 0 0 6px; font-size: 0.95rem; color: var(--cream-dim); }
