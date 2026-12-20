@@ -1,14 +1,37 @@
-import { useMemo, ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, ReactNode } from 'react';
 import katex from 'katex';
 import { describe } from './Params';
 
 export function Tex({ children, block }: { children: string; block?: boolean }) {
   const html = useMemo(() => katex.renderToString(children, { displayMode: !!block, throwOnError: false }), [children, block]);
-  return block ? (
-    <div className="eq" dangerouslySetInnerHTML={{ __html: html }} />
-  ) : (
-    <span dangerouslySetInnerHTML={{ __html: html }} />
-  );
+  return block ? <FitEq html={html} /> : <span dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+/**
+ * A display equation that shrinks, rather than scrolls, when the screen is too narrow for it.
+ * It never goes below 55% so it stays readable; anything still wider scrolls as a last resort.
+ */
+function FitEq({ html }: { html: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => {
+      const eq = el.querySelector<HTMLElement>('.katex-display');
+      if (!eq) return;
+      eq.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(eq).fontSize);
+      const natural = eq.scrollWidth;
+      const room = el.clientWidth;
+      const scale = natural > room ? Math.max(0.55, (room / natural) * 0.97) : 1;
+      eq.style.fontSize = `${base * scale}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [html]);
+  return <div className="eq" ref={box} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 /** A term's colour, shared by the law, the numbers and the key. */

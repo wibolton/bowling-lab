@@ -96,7 +96,7 @@ export default function SeamMovement() {
           <h2>Impulse in, new velocity and spin out</h2>
           <Tex block>{String.raw`J_n=(1+e)\,m\,|v_n| = ${r.normalImpulse.toFixed(2)}\ \text{N s}`}</Tex>
           <Tex block>{String.raw`\mathbf J_f=-\min\!\Big(\mu J_n,\ \tfrac{k}{1+k}m|\mathbf u|\Big)\hat{\mathbf u},\qquad \mathbf u=\mathbf v_t+\boldsymbol\omega\times\mathbf r`}</Tex>
-          <Tex block>{String.raw`\mathbf v'=\mathbf v+\frac{J_n\hat{\mathbf n}+\mathbf J_f+J_s\hat{\mathbf s}}{m},\qquad \boldsymbol\omega'=\boldsymbol\omega+\frac{\mathbf r\times\mathbf J_f}{kmR^2},\qquad J_s=${r.seamImpulse.toFixed(3)}\ \text{N s}`}</Tex>
+          <Tex block>{String.raw`\begin{gathered}\mathbf v'=\mathbf v+\frac{J_n\hat{\mathbf n}+\mathbf J_f+J_s\hat{\mathbf s}}{m},\\ \boldsymbol\omega'=\boldsymbol\omega+\frac{\mathbf r\times\mathbf J_f}{kmR^2},\\ J_s=${r.seamImpulse.toFixed(3)}\ \text{N s}\end{gathered}`}</Tex>
           <p>u is the velocity of the contact point over the ground. If friction can stop that sliding during contact the ball grips and rolls away; otherwise it skids.</p>
           <details>
             <summary>Where the numbers come from</summary>

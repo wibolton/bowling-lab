@@ -129,7 +129,7 @@ export default function CloudyDays() {
           </p>
           <details>
             <summary>Model details and limits</summary>
-            <Tex block>{String.raw`I = 0.4\% + 0.08\%\,U_{\text{wind}} + H\,(1-\text{cloud}),\qquad Re_s^{\text{eff}}=Re_s\big(1-0.48\,\text{smoothstep}(0.5\%,2.5\%,I)\big)`}</Tex>
+            <Tex block>{String.raw`\begin{gathered}I = 0.4\% + 0.08\%\,U_{\text{wind}} + H\,(1-\text{cloud})\\ Re_s^{\text{eff}}=Re_s\big(1-0.48\,\text{smoothstep}(0.5\%,2.5\%,I)\big)\end{gathered}`}</Tex>
             <p>H is the hypothesis slider. The end point of the second expression follows grid tests in which a new ball stops swinging conventionally above Re of about 1.1 to 1.2 × 10⁵; everything else here is assumed. Eddy size, which probably matters, is ignored, as are gusts that vary during a flight. Wind is subtracted from the ball’s velocity before the forces are worked out, and is taken as uniform across the pitch.</p>
           </details>
         </div>
