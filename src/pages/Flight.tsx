@@ -30,6 +30,7 @@ export default function Flight() {
         <Scene n={1} title="A ball, let go" text={<p>One force acts: weight. It pulls straight down the whole way, and the ball arrives in about half a second.</p>}>
           <SideView arcs={arcs} time={t} aim={aim} />
           {speed}
+          {release}
           <p className="note">{f.pitched ? `Pitches ${f.end.p[0].toFixed(1)} m from release` : `Reaches the batter ${f.end.p[2].toFixed(2)} m high`} after {f.end.t.toFixed(3)} s.</p>
         </Scene>
 
@@ -46,6 +47,7 @@ export default function Flight() {
 
         <Scene n={3} title="The release angle sets the length" text={<p>A degree of release angle moves the pitching point by metres. Short, good length and yorker are mostly this one number.</p>}>
           <SideView arcs={arcs} time={t} aim={aim} />
+          {speed}
           {release}
           <Plot series={[{ points: Array.from({ length: 56 }, (_, i) => -8 + i * 0.1).map((a) => [a, simulate(VACUUM, { ...d, elevationDeg: a })] as const).filter(([, x]) => x.pitched).map(([a, x]) => [a, x.end.p[0]] as [number, number]), color: '#e8b04b' }]} xLabel="release angle (°)" yLabel="pitches at (m)" marker={f.pitched ? [{ x: angle, y: f.end.p[0], color: '#ff6b6b' }] : []} onX={(x) => setAngle(Math.round(x * 10) / 10)} />
           <p className="note">{f.pitched ? `Pitches at ${f.end.p[0].toFixed(1)} m` : 'A full toss: it never touches the ground'}</p>
