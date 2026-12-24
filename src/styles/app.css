@@ -60,6 +60,12 @@ input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; h
   background: repeating-linear-gradient(90deg, rgba(185,183,196,0.55) 0 1px, transparent 1px 10%) center / 100% 8px no-repeat, linear-gradient(var(--cream-dim), var(--cream-dim)) center / 100% 1px no-repeat; }
 input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 22px; background: var(--red-hi); border: 1px solid var(--cream); border-radius: 2px; }
 input[type='range']::-moz-range-thumb { width: 8px; height: 22px; background: var(--red-hi); border: 1px solid var(--cream); border-radius: 2px; }
+/* on touch screens the slider needs a thumb and track a finger can hit without precision */
+@media (pointer: coarse) {
+  input[type='range'] { height: 36px; }
+  input[type='range']::-webkit-slider-thumb { width: 28px; height: 36px; border-radius: 4px; }
+  input[type='range']::-moz-range-thumb { width: 28px; height: 36px; border-radius: 4px; }
+}
 
 .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 24px 0; border-top: 1px solid var(--line); }
 .readouts div { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); }
