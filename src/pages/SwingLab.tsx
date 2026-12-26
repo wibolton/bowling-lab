@@ -4,7 +4,7 @@ import { BallView, CameraName, FORCE_COLOURS, PitchView } from '../components/Sc
 import { FlowDiagram } from '../components/FlowDiagram';
 import { Plot } from '../components/Plot';
 import { Dial, References, Tex } from '../components/ui';
-import { BALL_PARAMS, Ball, DEFAULT_BALL, MPH } from '../physics/constants';
+import { BALL_PARAMS, Ball, BallParamInfo, DEFAULT_BALL, MPH } from '../physics/constants';
 import { forceScale } from '../physics/aero';
 import { DEFAULT_DELIVERY, Delivery, Flight, positionAt, simulate } from '../physics/trajectory';
 
@@ -41,6 +41,25 @@ function Controls({ d, set }: { d: Delivery; set: (p: Partial<Delivery>) => void
       <Dial label="Release angle" value={d.elevationDeg} min={-8} max={4} step={0.1} onChange={(elevationDeg) => set({ elevationDeg })} format={(v) => `${signed(v, 1)}\u00b0`} />
       <Dial label="Release height" value={d.releaseHeight} min={1.6} max={2.6} step={0.05} onChange={(releaseHeight) => set({ releaseHeight })} format={(v) => `${v.toFixed(2)} m`} />
     </>
+  );
+}
+
+/** Keeps what is being typed, so a half-written number such as "0." is not thrown away. */
+function NumberBox({ info, value, onChange }: { info: BallParamInfo; value: number; onChange: (v: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      className="num" type="number" aria-label={info.label} min={info.min} max={info.max} step={info.step}
+      value={draft ?? value}
+      onChange={(e) => {
+        const text = e.target.value;
+        setDraft(text);
+        const v = Number(text);
+        // zero only where the range starts there: a ball with no mass or size cannot be flown
+        if (text !== '' && (v > 0 || (v === 0 && info.min === 0))) onChange(v);
+      }}
+      onBlur={() => setDraft(null)}
+    />
   );
 }
 
@@ -276,7 +295,7 @@ export default function SwingLab() {
                   <tr key={p.key}>
                     <td><Tex>{p.symbol}</Tex></td>
                     <td>{p.label}</td>
-                    <td><input className="num" type="number" aria-label={p.label} min={p.min} max={p.max} step={p.step} value={ball[p.key]} onChange={(e) => { const v = Number(e.target.value); if (e.target.value !== '' && v > 0) setBall({ ...ball, [p.key]: v }); }} /> {p.unit}</td>
+                    <td><NumberBox info={p} value={ball[p.key]} onChange={(v) => setBall({ ...ball, [p.key]: v })} /> {p.unit}</td>
                     <td><span className="tag">{p.provenance === 'standard' ? 'standard value' : p.provenance === 'literature' ? 'literature' : 'our assumption'}</span></td>
                     <td>{p.source}</td>
                   </tr>
