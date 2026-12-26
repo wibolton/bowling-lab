@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { range } from '../range';
 import { Plot } from '../components/Plot';
 import { Dial, References, Tag, Tex, hue, LiveEq, tint } from '../components/ui';
 import { DEFAULT_BALL, DEG } from '../physics/constants';
@@ -10,8 +11,6 @@ import { seamAt } from '../physics/wobble';
 import { ChapterHeader, NextChapter, Scene, useClock } from '../story';
 
 const CALM = { ...REFERENCE_WEATHER, sunStirring: 0 };
-const range = (from: number, to: number, n: number) => Array.from({ length: n }, (_, i) => from + ((to - from) * i) / (n - 1));
-
 /** The ball seen from above and from in front, at one moment of its rock. */
 function RockingBall({ seamDeg, tiltDeg }: { seamDeg: number; tiltDeg: number }) {
   const ball = (cx: number, turn: number, title: string) => (

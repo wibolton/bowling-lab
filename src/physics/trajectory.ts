@@ -69,7 +69,7 @@ export function spinAxis(seamDeg: number, tiltDeg: number): Vec3 {
   return [s, -c * Math.cos(tilt), -c * Math.sin(tilt)];
 }
 
-export function evaluate(ball: Ball, d: Delivery, p: Vec3, v: Vec3, t: number): Sample {
+function evaluate(ball: Ball, d: Delivery, p: Vec3, v: Vec3, t: number): Sample {
   const speed = norm(v);
   // Aerodynamic forces depend on velocity relative to the air.
   const air: Vec3 = [v[0] - (d.tailwind ?? 0), v[1] - (d.crosswind ?? 0), v[2]];

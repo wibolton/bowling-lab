@@ -34,7 +34,6 @@ header.top .wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wra
 nav.main { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; margin-left: auto; }
 nav.main a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 nav.main a.active { border-color: var(--red-hi); }
-nav.main span { color: var(--cream-dim); opacity: 0.6; padding: 4px 0; }
 
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); border: 1px solid var(--line); background-color: var(--navy-2);
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; }
@@ -74,7 +73,6 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 22px; background: va
 .readouts em { font: normal 1.05rem var(--mono); color: var(--green); }
 
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 section.block { padding-top: 56px; padding-bottom: 24px; }
 section.paper { background: var(--cream); color: var(--ink); padding: 56px 0; margin-top: 48px; }
 section.paper .eyebrow { color: var(--red); }
@@ -112,7 +110,7 @@ input.num { width: 92px; font: 13px var(--mono); padding: 3px 6px; }
 .terms { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 
 @media (max-width: 900px) {
-  .grid2, .grid3, .hero { grid-template-columns: 1fr; }
+  .grid2, .hero { grid-template-columns: 1fr; }
   .viewport { height: 420px; }
   .hero .ball { height: 340px; }
   .experiments li { grid-template-columns: 40px 1fr; }
@@ -170,15 +168,13 @@ h4 { margin: 0 0 10px; font: 500 12px var(--mono); letter-spacing: 0.12em; text-
 .see svg.plot { max-height: 250px; }
 .scene figure { margin: 0 0 8px; }
 
-.grid2 > *, .grid3 > * { min-width: 0; }
+.grid2 > * { min-width: 0; }
 .eq { max-width: 100%; }
-@media (max-width: 900px) { .grid2, .grid3, .sofar, .hero { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 900px) { .grid2, .sofar, .hero { grid-template-columns: minmax(0, 1fr) !important; } }
 
 .bench { display: grid; grid-template-columns: minmax(200px, 290px) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; }
-.bench.solo { grid-template-columns: minmax(0, 1fr); }
 .controls { position: sticky; top: calc(var(--header, 0px) + 10px); max-height: calc(100vh - var(--header, 0px) - 20px); overflow-y: auto; padding: 14px; background: var(--navy-2); border: 1px solid var(--line); }
 .see { min-width: 0; }
-.see .stage { grid-template-columns: minmax(0, 1fr); }
 .see .viewport { height: 340px; }
 .dial { margin-bottom: 18px; }
 .dial > div { display: flex; align-items: center; gap: 10px; }

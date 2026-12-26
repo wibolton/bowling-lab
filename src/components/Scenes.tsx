@@ -31,7 +31,6 @@ function Arrow({ force, color }: { force: Vec3; color: string }) {
   );
 }
 
-/** Ball held still in its own frame, air effects shown as force arrows. */
 /** Zoom out in a tall, narrow box so the ball and its force arrows stay in view. */
 function FitWidth() {
   const { camera, size } = useThree();
@@ -42,6 +41,7 @@ function FitWidth() {
   return null;
 }
 
+/** Ball held still in its own frame, air effects shown as force arrows. */
 export function BallView({ delivery, sample, spinning, spinSpeed }: { delivery: Delivery; sample: Sample; spinning: boolean; spinSpeed: number }) {
   const rough = sideRoughness(delivery.wear, delivery.shine);
   const paused = usePaused();

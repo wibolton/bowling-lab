@@ -43,7 +43,7 @@ export function turbulenceIntensity(w: Weather): number {
  * and by 2.5 % a new ball's smooth side transitions near Re = 1.1e5, the level at which
  * wind-tunnel grid tests stop seeing conventional swing. The shape between is assumed.
  */
-export function turbulenceFactor(intensity: number): number {
+function turbulenceFactor(intensity: number): number {
   const x = Math.min(1, Math.max(0, (intensity - 0.5) / 2));
   return 1 - 0.48 * x * x * (3 - 2 * x);
 }

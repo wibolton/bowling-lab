@@ -4,9 +4,11 @@ import { BallView, CameraName, FORCE_COLOURS, PitchView } from '../components/Sc
 import { FlowDiagram } from '../components/FlowDiagram';
 import { Plot } from '../components/Plot';
 import { Dial, References, Tex } from '../components/ui';
-import { BALL_PARAMS, Ball, DEFAULT_BALL, MPH } from '../physics/constants';
-import { forceScale } from '../physics/aero';
+import { BALL_PARAMS, Ball, DEFAULT_BALL, G, MPH } from '../physics/constants';
+import { area, forceScale } from '../physics/aero';
 import { DEFAULT_DELIVERY, Delivery, Flight, positionAt, simulate } from '../physics/trajectory';
+import { SwingIntro } from '../components/Intros';
+import { ChapterHeader, NextChapter, TestIt } from '../story';
 
 const A_COLOUR = '#e8b04b';
 const B_COLOUR = '#7fc79a';
@@ -47,8 +49,6 @@ function Controls({ d, set }: { d: Delivery; set: (p: Partial<Delivery>) => void
 function path(f: Flight, y: (s: Flight['end']) => number) {
   return f.samples.map((s) => [s.p[0], y(s)] as [number, number]);
 }
-import { SwingIntro } from '../components/Intros';
-import { ChapterHeader, NextChapter, TestIt } from '../story';
 
 export default function SwingLab() {
   const [ball, setBall] = useState<Ball>(DEFAULT_BALL);
@@ -240,8 +240,8 @@ export default function SwingLab() {
           <div className="eyebrow">The equation that draws the path</div>
           <Tex block>{String.raw`\begin{gathered}m\frac{d\mathbf v}{dt}=\underbrace{-\tfrac12\rho A C_D\,|\mathbf v|\,\mathbf v}_{\text{drag}}\\ +\underbrace{\tfrac12\rho A C_S|\mathbf v|^2\,\hat{\mathbf s}}_{\text{swing}}\\ +\underbrace{\tfrac12\rho A C_L|\mathbf v|^2(\hat{\boldsymbol\omega}\times\hat{\mathbf v})}_{\text{Magnus}}\\ +\underbrace{m\mathbf g}_{\text{gravity}}\end{gathered}`}</Tex>
           <p>With the numbers for delivery {editingB ? 'B' : 'A'} at {Math.min(time, duration).toFixed(3)} s:</p>
-          <Tex block>{String.raw`\tfrac12\rho A v^2 = \tfrac12(${ball.airDensity})(${(Math.PI * (ball.diameter / 2) ** 2).toFixed(5)})(${now.speed.toFixed(1)})^2 = ${qa.toFixed(2)}\,\text{N}`}</Tex>
-          <Tex block>{String.raw`\begin{gathered}F_D=${qa.toFixed(2)}\times${now.aero.cd.toFixed(2)}=${(qa * now.aero.cd).toFixed(2)}\,\text{N}\\ F_S=${qa.toFixed(2)}\times(${now.aero.cs.toFixed(3)})=${(qa * now.aero.cs).toFixed(2)}\,\text{N}\\ mg=${(ball.mass * 9.81).toFixed(2)}\,\text{N}\end{gathered}`}</Tex>
+          <Tex block>{String.raw`\tfrac12\rho A v^2 = \tfrac12(${ball.airDensity})(${area(ball).toFixed(5)})(${now.speed.toFixed(1)})^2 = ${qa.toFixed(2)}\,\text{N}`}</Tex>
+          <Tex block>{String.raw`\begin{gathered}F_D=${qa.toFixed(2)}\times${now.aero.cd.toFixed(2)}=${(qa * now.aero.cd).toFixed(2)}\,\text{N}\\ F_S=${qa.toFixed(2)}\times(${now.aero.cs.toFixed(3)})=${(qa * now.aero.cs).toFixed(2)}\,\text{N}\\ mg=${(ball.mass * G).toFixed(2)}\,\text{N}\end{gathered}`}</Tex>
           <div className="eyebrow" style={{ marginTop: 40 }}>Go deeper</div>
           <details>
             <summary>The swing model, line by line</summary>

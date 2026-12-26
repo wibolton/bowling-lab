@@ -8,11 +8,11 @@ import { reynolds } from '../physics/aero';
 import { DEFAULT_BALL, MPH } from '../physics/constants';
 import { swingState } from '../physics/swing';
 import { DEFAULT_DELIVERY, Delivery, Flight } from '../physics/trajectory';
+import { WeatherIntro } from '../components/Intros';
+import { Bench, ChapterHeader, NextChapter, TestIt } from '../story';
 
 const A = '#e8b04b';
 const B = '#7db4ff';
-import { WeatherIntro } from '../components/Intros';
-import { Bench, ChapterHeader, NextChapter, TestIt } from '../story';
 
 export default function CloudyDays() {
   const [day, setDay] = useState<'A' | 'B'>('A');

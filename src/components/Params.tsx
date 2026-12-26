@@ -92,5 +92,5 @@ const PARAMS: Param[] = [
 ];
 
 export function describe(label: string) {
-  return PARAMS.find((p) => (label.startsWith('Hypothesis: grass') ? p.match.source === 'grass helps' : p.match.test(label)));
+  return PARAMS.find((p) => p.match.test(label));
 }

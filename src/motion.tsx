@@ -14,7 +14,7 @@ let paused = read();
 const apply = () => document.body.classList.toggle('paused', paused);
 apply();
 
-export function setPaused(value: boolean) {
+function setPaused(value: boolean) {
   paused = value;
   try {
     localStorage.setItem(KEY, value ? '1' : '0');

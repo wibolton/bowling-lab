@@ -6,6 +6,8 @@ import { rpmToRad } from '../physics/aero';
 import { DEFAULT_BALL, DEG, MPH } from '../physics/constants';
 import { DEFAULT_PITCH, impact, ImpactResult, Pitch, pitchSurface } from '../physics/pitch';
 import { spinAxis, Vec3 } from '../physics/trajectory';
+import { PitchIntro } from '../components/Intros';
+import { Bench, ChapterHeader, NextChapter, TestIt } from '../story';
 
 /** Side view and plan view of the velocity before and after the bounce. */
 function Bounce({ v, r }: { v: Vec3; r: ImpactResult }) {
@@ -31,8 +33,6 @@ function Bounce({ v, r }: { v: Vec3; r: ImpactResult }) {
     </svg>
   );
 }
-import { PitchIntro } from '../components/Intros';
-import { Bench, ChapterHeader, NextChapter, TestIt } from '../story';
 
 export default function SeamMovement() {
   const [pitch, setPitch] = useState<Pitch>(DEFAULT_PITCH);
