@@ -122,10 +122,10 @@ export function Scene({ n, title, text, children }: { n: number; title: string; 
   );
 }
 
-export function Bench({ controls, children }: { controls?: ReactNode; children: ReactNode }) {
+export function Bench({ controls, children }: { controls: ReactNode; children: ReactNode }) {
   return (
-    <div className={controls ? 'bench' : 'bench solo'}>
-      {controls && <div className="controls">{controls}</div>}
+    <div className="bench">
+      <div className="controls">{controls}</div>
       <div className="see">{children}</div>
     </div>
   );

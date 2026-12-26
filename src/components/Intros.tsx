@@ -1,5 +1,6 @@
 // The first, gentle scenes of each chapter: one idea and one control at a time.
 import { useState } from 'react';
+import { range } from '../range';
 import { airDensity, ballInWeather, REFERENCE_WEATHER, saturationPressure } from '../physics/atmosphere';
 import { area, forceScale, reynolds } from '../physics/aero';
 import { DEFAULT_BALL as ball, DEG, MPH } from '../physics/constants';
@@ -15,8 +16,6 @@ import { SideView } from './SideView';
 import { BendScene, WakeScene } from './Why';
 import { Dial, hue, LiveEq, Tex, tint } from './ui';
 
-const span = (a: number, b: number) => Array.from({ length: 31 }, (_, i) => a + ((b - a) * i) / 30);
-
 export function AirIntro() {
   const [mph, setMph] = useState(75);
   const d = { ...DEFAULT_DELIVERY, speedMph: mph, spinRpm: 0, seamDeg: 0, wear: 0 };
@@ -27,7 +26,7 @@ export function AirIntro() {
     <Scene n={1} title="Switch the air on" text={<p>The same release, with and without air. With air the ball is slower when it arrives: it has lost {(mph - air.end.speed / MPH).toFixed(1)} mph on the way.</p>}>
       <SideView time={t} arcs={[{ flight: vacuum, color: '#b9b7c4', label: 'no air', dashed: true }, { flight: air, color: '#7db4ff', label: 'with air' }]} />
       <Dial label="Bowling speed" value={mph} min={40} max={100} step={1} onChange={setMph} format={(v) => `${v} mph`} />
-      <Plot series={[{ points: span(40, 100).map((m) => [m, m] as [number, number]), color: '#b9b7c4', dashed: true, label: 'no air' }, { points: span(40, 100).map((m) => [m, simulate(ball, { ...d, speedMph: m }).end.speed / MPH] as [number, number]), color: '#7db4ff', label: 'with air' }]} xLabel="speed out of the hand (mph)" yLabel="speed at the batter (mph)" marker={[{ x: mph, y: air.end.speed / MPH, color: '#ff6b6b' }]} onX={(x) => setMph(Math.round(x))} />
+      <Plot series={[{ points: range(40, 100, 31).map((m) => [m, m] as [number, number]), color: '#b9b7c4', dashed: true, label: 'no air' }, { points: range(40, 100, 31).map((m) => [m, simulate(ball, { ...d, speedMph: m }).end.speed / MPH] as [number, number]), color: '#7db4ff', label: 'with air' }]} xLabel="speed out of the hand (mph)" yLabel="speed at the batter (mph)" marker={[{ x: mph, y: air.end.speed / MPH, color: '#ff6b6b' }]} onX={(x) => setMph(Math.round(x))} />
     </Scene>
   );
 }
@@ -57,7 +56,7 @@ export function SwingIntro() {
       </>}>
         <ReverseWhy />
         <Dial label="Bowling speed" value={mph} min={40} max={110} step={1} onChange={setMph} format={(v) => `${v} mph`} />
-        <Plot series={[{ points: span(40, 110).map((m) => [m, state(m, 20).cs] as [number, number]), color: '#7fc79a' }]} xLabel="bowling speed (mph)" yLabel="side force coefficient, + off" includeZero marker={[{ x: mph, y: state(mph, 20).cs, color: '#ff6b6b' }]} onX={(x) => setMph(Math.round(x))} />
+        <Plot series={[{ points: range(40, 110, 31).map((m) => [m, state(m, 20).cs] as [number, number]), color: '#7fc79a' }]} xLabel="bowling speed (mph)" yLabel="side force coefficient, + off" includeZero marker={[{ x: mph, y: state(mph, 20).cs, color: '#ff6b6b' }]} onX={(x) => setMph(Math.round(x))} />
       </Scene>
     </>
   );
@@ -89,12 +88,12 @@ export function WeatherIntro() {
           now={`\\rho = \\frac{101325-${tint(hue.a, vapour.toFixed(0))}}{287\\times293} + \\frac{${tint(hue.a, vapour.toFixed(0))}}{461.5\\times293} = ${rho.toFixed(3)}\\,\\text{kg/m}^3`}
           terms={[['p', 'total air pressure (Pa)'], ['p_v', 'the part of it due to water vapour, set by your humidity at 20 °C (Pa)', hue.a], ['R_d, R_v', 'gas constants of dry air and vapour'], ['T', 'temperature (kelvin)']]}
         />
-        <Plot series={[{ points: span(0, 1).map((h) => [h * 100, airDensity({ ...REFERENCE_WEATHER, humidity: h })] as [number, number]), color: '#7db4ff' }]} xLabel="relative humidity (%)" yLabel="air density (kg/m³)" includeZero marker={[{ x: humidity * 100, y: rho, color: '#ff6b6b' }]} onX={(x) => setHumidity(x / 100)} />
+        <Plot series={[{ points: range(0, 1, 31).map((h) => [h * 100, airDensity({ ...REFERENCE_WEATHER, humidity: h })] as [number, number]), color: '#7db4ff' }]} xLabel="relative humidity (%)" yLabel="air density (kg/m³)" includeZero marker={[{ x: humidity * 100, y: rho, color: '#ff6b6b' }]} onX={(x) => setHumidity(x / 100)} />
       </Scene>
       <Scene n={2} title="What if the air is already churning?" text={<p>Swing needs one side calm and one side rough. Stir the oncoming air and the calm side turns rough too. The difference, and the swing, fade away.</p>}>
         <FlowDiagram aero={swingState(rough, reynolds(rough, 75 * MPH), DEFAULT_DELIVERY)} seamDeg={DEFAULT_DELIVERY.seamDeg} />
         <Dial label="Turbulence in the air" value={turbulence} min={0.4} max={3.4} step={0.1} onChange={setTurbulence} format={(v) => `${v.toFixed(1)}%`} />
-        <Plot series={[{ points: span(0.4, 3.4).map((i) => [i, stirred(i)] as [number, number]), color: '#7fc79a' }]} xLabel="turbulence in the air (%)" yLabel="side force coefficient" includeZero marker={[{ x: turbulence, y: stirred(turbulence), color: '#ff6b6b' }]} onX={setTurbulence} />
+        <Plot series={[{ points: range(0.4, 3.4, 31).map((i) => [i, stirred(i)] as [number, number]), color: '#7fc79a' }]} xLabel="turbulence in the air (%)" yLabel="side force coefficient" includeZero marker={[{ x: turbulence, y: stirred(turbulence), color: '#ff6b6b' }]} onX={setTurbulence} />
       </Scene>
     </>
   );
@@ -124,7 +123,7 @@ export function PitchIntro() {
           now={`\\begin{aligned} J_n &= (1+${tint(hue.a, bounce.surface.restitution.toFixed(2))})(${ball.mass})(${(bounce.normalImpulse / ((1 + bounce.surface.restitution) * ball.mass)).toFixed(1)}) = ${bounce.normalImpulse.toFixed(2)}\\,\\text{N s} \\\\ J_f &\\le (${tint(hue.b, bounce.surface.friction.toFixed(2))})(${bounce.normalImpulse.toFixed(2)}) = ${(bounce.surface.friction * bounce.normalImpulse).toFixed(2)}\\,\\text{N s} \\end{aligned}`}
           terms={[['J_n', 'push out of the ground (newton seconds)'], ['e', 'restitution: share of the into-the-ground speed given back', hue.a], ['m', 'mass of the ball (kg)'], ['v_n', 'speed into the surface (m/s)'], ['J_f', 'backwards drag of friction'], ['\\mu', 'how grippy the pitch is', hue.b]]}
         />
-        <Plot series={[{ points: span(0.1, 0.2).map((m) => [m * 100, 100 * impact(ball, { ...DEFAULT_PITCH, moisture: m }, { v: ARRIVING, omega: [0, 0, 0], seamDeg: 0, tiltDeg: 0 }).speedKept] as [number, number]), color: '#e8b04b' }]} xLabel="pitch moisture (% water)" yLabel="speed kept (%)" marker={[{ x: moisture * 100, y: 100 * bounce.speedKept, color: '#ff6b6b' }]} onX={(x) => setMoisture(x / 100)} />
+        <Plot series={[{ points: range(0.1, 0.2, 31).map((m) => [m * 100, 100 * impact(ball, { ...DEFAULT_PITCH, moisture: m }, { v: ARRIVING, omega: [0, 0, 0], seamDeg: 0, tiltDeg: 0 }).speedKept] as [number, number]), color: '#e8b04b' }]} xLabel="pitch moisture (% water)" yLabel="speed kept (%)" marker={[{ x: moisture * 100, y: 100 * bounce.speedKept, color: '#ff6b6b' }]} onX={(x) => setMoisture(x / 100)} />
       </Scene>
       <Scene n={2} title="Land it on the seam" text={<><p>The raised seam bites and turns the ball towards where it points. A degree or two is plenty.</p><Tex block>{String.raw`\text{turn}=${turn.toFixed(2)}^\circ\approx ${Math.abs(Math.tan(turn * DEG) * 500).toFixed(0)}\,\text{cm over 5 m}`}</Tex></>}>
         <svg className="flow" viewBox="0 0 400 200" role="img" aria-label="The ball turning off the pitch, seen from above">

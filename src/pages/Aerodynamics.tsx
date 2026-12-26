@@ -1,15 +1,14 @@
 import { useState } from 'react';
+import { range } from '../range';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { Plot } from '../components/Plot';
 import { Dial, References, hue, LiveEq, tint } from '../components/ui';
-import { Ball, DEFAULT_BALL, MPH } from '../physics/constants';
+import { Ball, DEFAULT_BALL, G, MPH } from '../physics/constants';
 import { area, dragForce, reynolds } from '../physics/aero';
 import { swingState } from '../physics/swing';
 import { DEFAULT_DELIVERY, simulate } from '../physics/trajectory';
 import { ReScale, SurfaceZoom } from '../components/SurfaceZoom';
 import { DragPicture } from '../components/DragPicture';
-
-const range = (from: number, to: number, n: number) => Array.from({ length: n }, (_, i) => from + ((to - from) * i) / (n - 1));
 import { AirIntro } from '../components/Intros';
 import { ChapterHeader, NextChapter, Scene } from '../story';
 
@@ -25,7 +24,7 @@ export default function Aerodynamics() {
 
   const curve = (fn: (mph: number) => number) => range(30, 110, 81).map((m) => [m, fn(m)] as [number, number]);
   const cdAt = (m: number) => swingState(ball, reynolds(ball, m * MPH), { seamDeg: 0, wear, shine: 0, tiltDeg: 0 }).cd;
-  const weight = ball.mass * 9.81;
+  const weight = ball.mass * G;
   const arrival = simulate(ball, { ...DEFAULT_DELIVERY, speedMph: mph, seamDeg: 0, wear, spinRpm: 0 }).end.speed / MPH;
   const speed = <Dial label="Bowling speed" value={mph} min={30} max={110} step={1} onChange={setMph} format={(x) => `${x} mph`} />;
 

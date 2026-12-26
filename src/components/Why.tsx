@@ -1,15 +1,14 @@
 // The "why" pictures: how a crooked wake pushes the ball, how a push becomes a bend, and why spin pushes.
 import { Moving } from '../motion';
 import { useState } from 'react';
+import { range } from '../range';
 import { forceScale, liftCoefficient, reynolds, rpmToRad, spinParameter } from '../physics/aero';
-import { DEFAULT_BALL as ball, DEG, MPH } from '../physics/constants';
+import { DEFAULT_BALL as ball, DEG, G, MPH } from '../physics/constants';
 import { swingState } from '../physics/swing';
 import { DEFAULT_DELIVERY, positionAt, simulate } from '../physics/trajectory';
 import { Scene, useClock } from '../story';
 import { Plot } from './Plot';
 import { Dial, Tex } from './ui';
-
-const range = (a: number, b: number, n = 41) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
 
 /** Air comes in from the top; `bend` degrees is how far the wake is thrown to the right. */
 function Wake({ bend, label, force, spin, side }: { bend: number; label: [string, string]; force: number; spin?: number; side?: boolean }) {
@@ -104,8 +103,8 @@ export function SpinWhyScene({ n }: { n: number }) {
       <Dial label="Spin rate" value={rpm} min={0} max={3000} step={50} onChange={setRpm} format={(x) => `${x} rpm`} />
       {/* side view: the ball travels to the right */}
       <Wake bend={(f / forceScale(ball, v)) * 90} label={['top of ball', 'bottom of ball']} force={f} spin={rpm} side />
-      <p className="note">Push: {f.toFixed(2)} N, compared with a weight of {(ball.mass * 9.81).toFixed(2)} N. At 52 mph.</p>
-      <Plot series={[{ points: range(0, 3000).map((r) => [r, lift(r)] as [number, number]), color: '#c42b36' }]} xLabel="spin rate (rpm)" yLabel="Magnus push (N)" includeZero marker={[{ x: rpm, y: f, color: '#e8b04b' }]} onX={(x) => setRpm(Math.round(x / 50) * 50)} />
+      <p className="note">Push: {f.toFixed(2)} N, compared with a weight of {(ball.mass * G).toFixed(2)} N. At 52 mph.</p>
+      <Plot series={[{ points: range(0, 3000, 41).map((r) => [r, lift(r)] as [number, number]), color: '#c42b36' }]} xLabel="spin rate (rpm)" yLabel="Magnus push (N)" includeZero marker={[{ x: rpm, y: f, color: '#e8b04b' }]} onX={(x) => setRpm(Math.round(x / 50) * 50)} />
     </Scene>
   );
 }
