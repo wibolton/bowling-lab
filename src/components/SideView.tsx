@@ -11,7 +11,6 @@ export interface Arc {
 const sx = (x: number) => 30 + (x / 19) * 560;
 const sz = (z: number) => 190 - z * 62;
 
-/** The pitch seen from the side, with the ball moving along each path. */
 export interface Aim {
   mph: number;
   angle: number; // degrees, + upwards
@@ -20,6 +19,7 @@ export interface Aim {
 
 const DRAW = 6; // the release angle is drawn this many times larger, so it can be grabbed
 
+/** The pitch seen from the side, with the ball moving along each path. */
 export function SideView({ arcs, time, shadows, aim }: { arcs: Arc[]; time: number; shadows?: boolean; aim?: Aim }) {
   return (
     <svg className="flow" viewBox="0 0 610 225" role="img" aria-label="Side view of the delivery">
